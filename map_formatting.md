@@ -136,6 +136,11 @@ This is the setup of a custom node:
 * `level EventID` -- (SPECIAL_EVENT TYPE). Sets the event that the node plays to a specific one
 * `level ShopID` -- (TREASURE/SHOP TYPE). Sets the treasure or shop that the node leads to a specific one
 * `cleared bool` -- Game automatically runs this logic but you can force your own over it. Cannot advance past a node that's always uncleared.
+>[!WARNING]
+>Following attributes are immutable constants in relevance to node setup! Their documentation is informational only.
+* `override_tileset const_string` -- Gets replaced by the world_tileset or tileset. Cannot be set unique to node.
+* `boss_choice const_string` -- Gets replaced by the boss values in map.gon. Cannot be set unique to node.
+* `override_music_layer const_int` -- Handled by event node type logic.
 
 ## Generated Nodes
 

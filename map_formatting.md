@@ -141,10 +141,10 @@ This is the setup of a custom node:
 
 `generated_nodes {}` -- Set of custom node groups that define how a RNG layout should load.
 * `nodeLogicName` -- Key of a logic generation rule. Not really used anywhere else.
-* * `branch_from groupName` -- Replace groupName with any string from a 'group' value defined in nodes.
-* * `type nodeName` -- The node (logic) that should be loaded.
-* * `count X` -- A integer amount of nodes that represent this group that should be loaded
-* * `allowed_directions []` -- Accepts a array of possible [directions](enums.md#map-node-allowed-directions) the loading node can choose from in relevance to the node it is loading from.
+    * `branch_from groupName` -- Replace groupName with any string from a 'group' value defined in nodes.
+    * `type nodeName` -- The node (logic) that should be loaded.
+    * `count X` -- A integer amount of nodes that represent this group that should be loaded
+    * `allowed_directions []` -- Accepts a array of possible [directions](enums.md#map-node-allowed-directions) the loading node can choose from in relevance to the node it is loading from.
 
 ## Flags 
 
@@ -154,15 +154,15 @@ This is the setup of a custom node:
 `flags {}` -- Flags are the way maps can be "affected" by events and unlock ingame. Objects in these can be referenced by adventure_progression_unlocks to bw turned off (though not off). These are off by default until "unlocked" and cannot be turned off again (as of now)
 
 * `flagName {}` -- Replace flagName with the name you want.
-* * `node` -- The exact same setup as the custom nodes shown above.
+    * `node` -- The exact same setup as the custom nodes shown above.
 
 ## Groups
 
 `groups {}` -- Helps set certain restrictions on generated nodes
 * `groupName {}` -- Should be the same name that's assigned from "group" in nodes.
-* * `nodeName_max X` -- Integer number representing the maximum amount that this node should load.
-* * `nodeName_min X` -- Integer number representing the minimum amount that this node should load.
-* * `nodeName_count X` -- Integer number representing the amount that this node should load.
+    * `nodeName_max X` -- Integer number representing the maximum amount that this node should load.
+    * `nodeName_min X` -- Integer number representing the minimum amount that this node should load.
+    * `nodeName_count X` -- Integer number representing the amount that this node should load.
 
 Here's a example of using nodes, generated nodes, and groups.
 

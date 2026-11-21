@@ -515,7 +515,13 @@ miniboss
 npc     
 optional_event      
 shop        
-treasure        
+treasure     
+
+## MAP NODE ALLOWED DIRECTIONS
+up      
+down        
+left        
+right       
 
 ## VANILLA POOLS 
 

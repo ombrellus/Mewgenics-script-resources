@@ -98,6 +98,15 @@ minibosses {
 }
 ```
 
+## Nemesis
+
+Somehow still fully functional.
+
+`nemesis {}` -- Contains nemesis logic.
+
+Fill in nemesis with logic from the [nodes](map_formatting.md#nodes).
+(Suggested to use head_start, advance, spawn_node, and repear)
+
 ## Nodes
 
 `nodes {}` -- This table sets up the way nodes are read and treated from the .fla object to the game. For the sake of not having to write out every single node, it is HIGHLY advised to put `#include "standard_nodes.gon"` at the top of the table. After that, you can begin to edit each node.
@@ -107,7 +116,9 @@ The name that a "node" connects to is the instance name of the object on the map
 This is the setup of a custom node:
 
 `nodeName {}` -- Replace nodeName with the name assigned on the scene
-* `type nodeType` -- The [type of node](enums.md#vanilla-node-types) level that should be loaded.   
+* `type nodeType` -- The [type of node](enums.md#vanilla-node-types) level that should be loaded.  
+* `type [nodeType nodeType]` -- The possible [type of nodes](enums.md#vanilla-node-types) that could be loaded.
+* `group string` -- The name of the group this node belongs to.
 * `locked bool` -- Is this node usually locked?
 * `override_art ActionScriptLink` -- Art that should play over the standard node look. 
 * `override_music MusicID` -- (ANY BATTLE TYPE). Changes the [music](misc.md#music) for the fight with another one
@@ -123,8 +134,17 @@ This is the setup of a custom node:
 * `repeat bool` -- Should node logic be refreshed?
 * `level LevelFolder` -- (BOSS TYPE). Sets the boss level group to a specific one
 * `level EventID` -- (SPECIAL_EVENT TYPE). Sets the event that the node plays to a specific one
-* `level EventID` -- (SPECIAL_EVENT TYPE). Sets the event that the node plays to a specific one
 * `level ShopID` -- (TREASURE/SHOP TYPE). Sets the treasure or shop that the node leads to a specific one
+* `cleared bool` -- Game automatically runs this logic but you can force your own over it. Cannot advance past a node that's always uncleared.
+
+## Generated Nodes
+
+`generated_nodes {}` -- Set of custom node groups that define how a RNG layout should load.
+* `nodeLogicName` -- Key of a logic generation rule. Not really used anywhere else.
+* * `branch_from groupName` -- Replace groupName with any string from a 'group' value defined in nodes.
+* * `type nodeName` -- The node (logic) that should be loaded.
+* * `count X` -- A integer amount of nodes that represent this group that should be loaded
+* * `allowed_directions []` -- Accepts a array of possible [directions](enums.md#map-node-allowed-directions) the loading node can choose from in relevance to the node it is loading from.
 
 ## Flags 
 
@@ -135,3 +155,61 @@ This is the setup of a custom node:
 
 * `flagName {}` -- Replace flagName with the name you want.
 * * `node` -- The exact same setup as the custom nodes shown above.
+
+## Groups
+
+`groups {}` -- Helps set certain restrictions on generated nodes
+* `groupName {}` -- Should be the same name that's assigned from "group" in nodes.
+* * `nodeName_max X` -- Integer number representing the maximum amount that this node should load.
+* * `nodeName_min X` -- Integer number representing the minimum amount that this node should load.
+* * `nodeName_count X` -- Integer number representing the amount that this node should load.
+
+Here's a example of using nodes, generated nodes, and groups.
+
+```
+nodes {
+    #include "standard_nodes.gon"
+
+    start {
+        type enter
+        group EOT
+    }
+    event {
+        type event
+        group yourPapa
+    }
+    BattleOrBoss { //node type logic for the BOB group
+        type [boss battle]
+        group BOB
+    }
+    EventOrTreasure { //node type logic for the EOT group
+        type [foodbox treasure]
+        group EOT
+    }
+}
+
+generated_nodes {
+    myCoolNode { //node generation logic for the BOB group. Will branch from nodes that were generated or belong to the EOT group.
+        branch_from EOT
+        node BattleOrBoss
+        count 4
+        allowed_directions [up down left right]
+    }
+    myCoolNodeTwo { //node generation logic for the EOT group. Will branch from nodes that were generated or belong to the BOB group.
+        branch_from BOB
+        node EventOrTreasure
+        count 5
+        allowed_directions [up down left right]
+    }
+}
+
+groups {
+    //can use _count, _max and _min
+    BOB {
+        battle_min 3
+    }
+    EOT {
+        foodbox_min 3
+    }
+}
+```

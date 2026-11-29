@@ -1706,6 +1706,8 @@ Noted that "FormName" for all these would be the key of a table given in FormCha
 `BodyGuard {}` -- When an ally is damaged take their place using a specific ability
 * `stacks X` -- Status amount
 * `ability AbilityID` -- Ability used
+>[!WARNING]
+>BodyGuard will only use the targeting of "ally attacked by a enemy". It will _not use custom aoe of the given ability._
 
 `Counterspell 1` -- Counters the next played enemy spell, stopping it
 
